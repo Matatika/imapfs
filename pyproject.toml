@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [{ name = "Reuben Frankel", email = "rfrankel@matatika.com" }]
 requires-python = ">=3.9"
 dependencies = [
-    "fsspec>=2025.5.1",
+    "fsspec @ git+https://github.com/Matatika/filesystem_spec.git",
     "imap-tools>=1.11.0",
     "typing-extensions>=4.14.0",
 ]
