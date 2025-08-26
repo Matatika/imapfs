@@ -58,7 +58,7 @@ class IMAPFileSystem(AbstractFileSystem):
         fetch_kwargs = {k: v for k, v in kwargs.items() if k in FETCH_OPTIONS}
 
         try:
-            details = self._ls(path, **fetch_kwargs)
+            details = {d["name"]: d for d in self._ls(path, **fetch_kwargs)}
         except (MailboxFolderSelectError, IMAP4.error) as e:
             raise FileNotFoundError(path) from e
 
@@ -72,6 +72,8 @@ class IMAPFileSystem(AbstractFileSystem):
         details = {
             f.name: {"name": f.name, "size": 0, "type": "directory"} for f in folders
         }
+
+        yield from details.values()
 
         if not path:
             return details
@@ -110,12 +112,15 @@ class IMAPFileSystem(AbstractFileSystem):
 
                 if resolved_path.is_relative_to(path) or resolved_path.match(path):
                     name = str(resolved_path)
-                    details[name] = {
+                    detail = {
                         "name": name,
                         "size": att.size,
                         "type": "file",
                         "last_modified": msg.date,
                     }
+                    details[name] = detail
+
+                    yield detail
 
             if filename and not details:
                 raise FileNotFoundError(path)
@@ -138,7 +143,10 @@ class IMAPFileSystem(AbstractFileSystem):
 
                 if resolved_path.is_relative_to(path) or resolved_path.match(path):
                     name = str(resolved_path)
-                    details[name] = {"name": name, "size": 0, "type": "directory"}
+                    detail = {"name": name, "size": 0, "type": "directory"}
+                    details[name] = detail
+
+                    yield detail
 
         return details
 
