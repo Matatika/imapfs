@@ -48,9 +48,9 @@ def imap_mailbox(fs: IMAPFileSystem):
 
 @pytest.fixture(scope="session")
 def smtp_client():
-    host = os.getenv("SMTP_HOST")
-    username = os.getenv("SMTP_USERNAME")
-    password = os.getenv("SMTP_PASSWORD")
+    host = os.environ["SMTP_HOST"]
+    username = os.environ["SMTP_USERNAME"]
+    password = os.environ["SMTP_PASSWORD"]
 
     with SMTP(host, 587) as client:
         client.starttls()

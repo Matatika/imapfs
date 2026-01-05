@@ -84,9 +84,9 @@ class IMAPFileSystem(AbstractFileSystem):
             if "/" not in path:
                 raise
 
-            self.mailbox.folder.set(self.mailbox.folder.get())
+            self.mailbox.folder.set(self.mailbox.folder.get())  # ty: ignore[invalid-argument-type]
 
-        folder_path = Path(self.mailbox.folder.get())
+        folder_path = Path(self.mailbox.folder.get())  # ty: ignore[invalid-argument-type]
 
         if not (folder_path.is_relative_to(path) or (folder_path / "*").match(path)):
             try:
@@ -108,7 +108,7 @@ class IMAPFileSystem(AbstractFileSystem):
                 if filename and not fnmatch.fnmatch(att_filename, filename):
                     continue
 
-                resolved_path = Path(self.mailbox.folder.get(), msg.uid, att_filename)
+                resolved_path = Path(self.mailbox.folder.get(), msg.uid, att_filename)  # ty: ignore[invalid-argument-type]
 
                 if resolved_path.is_relative_to(path) or resolved_path.match(path):
                     name = str(resolved_path)
@@ -139,7 +139,7 @@ class IMAPFileSystem(AbstractFileSystem):
                 if limit and i > limit:
                     break
 
-                resolved_path = Path(self.mailbox.folder.get(), msg_id)
+                resolved_path = Path(self.mailbox.folder.get(), msg_id)  # ty: ignore[invalid-argument-type]
 
                 if resolved_path.is_relative_to(path) or resolved_path.match(path):
                     name = str(resolved_path)
@@ -151,7 +151,7 @@ class IMAPFileSystem(AbstractFileSystem):
         return details
 
     @override
-    def _open(self, path, **kwargs):
+    def _open(self, path, **kwargs):  # ty: ignore[invalid-method-override]
         fetch_kwargs = {k: v for k, v in kwargs.items() if k in FETCH_OPTIONS}
 
         att = self._get_attachment(path, **fetch_kwargs)

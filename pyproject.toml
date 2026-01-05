@@ -17,6 +17,10 @@ test = [
     "pytest-github-actions-annotate-failures>=0.3",
     "python-dotenv>=1.1.1",
 ]
+typing = [
+    "ty>=0.0.9",
+    { include-group = "test" },
+]
 
 [tool.ruff]
 src = ["impfs"]
