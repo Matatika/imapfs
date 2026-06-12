@@ -304,7 +304,7 @@ def test_ls_folder_message(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -313,7 +313,7 @@ def test_ls_folder_message(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -322,7 +322,7 @@ def test_ls_folder_message(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -347,7 +347,7 @@ def test_ls_folder_message_glob(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -359,7 +359,7 @@ def test_ls_folder_message_glob(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -371,7 +371,7 @@ def test_ls_folder_message_glob(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -400,7 +400,7 @@ def test_ls_subfolder_message(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -409,7 +409,7 @@ def test_ls_subfolder_message(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -418,7 +418,7 @@ def test_ls_subfolder_message(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -443,7 +443,7 @@ def test_ls_subfolder_message_glob(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -455,7 +455,7 @@ def test_ls_subfolder_message_glob(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     expected, actual = next(expected_actual)
 
@@ -467,7 +467,7 @@ def test_ls_subfolder_message_glob(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -542,7 +542,7 @@ def test_ls_folder_message_attachment(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -567,7 +567,7 @@ def test_ls_folder_message_glob_attachment(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -589,7 +589,7 @@ def test_ls_subfolder_message_attachment(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -614,7 +614,7 @@ def test_ls_subfolder_message_glob_attachment(
     assert actual["size"] == len(expected.get_content())
     assert actual["type"] == "file"
     assert isinstance(actual["last_modified"], datetime)
-    assert actual["last_modified"].date() == NOW.date()
+    assert actual["last_modified"].astimezone(timezone.utc).date() == NOW.date()
 
     with pytest.raises(StopIteration):
         next(expected_actual)
@@ -750,7 +750,7 @@ def test_created_folder_message(fs: IMAPFileSystem, test_folder, move_to_test_fo
     path = f"{test_folder}/{move_to_test_folder}"
     created = fs.created(path)
 
-    assert created.date() == NOW.date()
+    assert created.astimezone(timezone.utc).date() == NOW.date()
 
 
 @pytest.mark.parametrize(
@@ -772,7 +772,7 @@ def test_created_folder_message_attachment(
     path = f"{test_folder}/{move_to_test_folder}/test_0.csv"
     created = fs.created(path)
 
-    assert created.date() == NOW.date()
+    assert created.astimezone(timezone.utc).date() == NOW.date()
 
 
 def test_created_folder_message_not_found(fs: IMAPFileSystem):
@@ -805,7 +805,7 @@ def test_modified_folder_message(fs: IMAPFileSystem, move_to_test_folder):
     path = f"{TEST_FOLDER_NAME}/{move_to_test_folder}"
     modified = fs.modified(path)
 
-    assert modified.date() == NOW.date()
+    assert modified.astimezone(timezone.utc).date() == NOW.date()
 
     created = fs.created(path)
 
