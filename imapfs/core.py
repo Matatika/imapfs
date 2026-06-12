@@ -122,7 +122,7 @@ class IMAPFileSystem(AbstractFileSystem):
 
                     yield detail
 
-            if filename and not details:
+            if filename and filename != "*" and not details:
                 raise FileNotFoundError(path)
 
         else:
@@ -219,6 +219,11 @@ class IMAPFileSystem(AbstractFileSystem):
         if msg:
             # do not immediately exhaust messages iterator
             return itertools.chain([msg], msgs)
+
+        if all_:
+            # listing all messages with no matches is an empty result, not a missing
+            # file
+            return ()
 
         raise FileNotFoundError(path)
 

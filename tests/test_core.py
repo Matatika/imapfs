@@ -5,7 +5,7 @@ import io
 import os
 import uuid
 import warnings
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from smtplib import SMTP
 
@@ -24,6 +24,7 @@ INBOX_NAME = "INBOX"
 INBOX_FOLDER = {"name": INBOX_NAME, "size": 0, "type": "directory"}
 
 NOW = datetime.now(tz=timezone.utc)
+FUTURE = NOW.date() + timedelta(days=1)
 
 
 load_dotenv()
@@ -286,6 +287,13 @@ def test_ls_subfolder_glob(fs: IMAPFileSystem, move_to_test_subfolder):
             "type": "directory",
         },
     ]
+
+
+def test_ls_empty_folder_glob(fs: IMAPFileSystem):
+    path = f"{TEST_SUBFOLDER_NAME}/*"
+    objects = fs.ls(path)
+
+    assert not objects
 
 
 def test_ls_folder_message(
@@ -628,6 +636,32 @@ def test_ls_folder_message_attachment_not_found(
 
     with pytest.raises(FileNotFoundError):
         fs.ls(path)
+
+
+@pytest.mark.usefixtures("move_to_test_folder")
+@pytest.mark.parametrize(
+    "fetch_kwargs",
+    [
+        {"since": FUTURE},
+        {"limit": 0},
+    ],
+    ids=[
+        "since=<future>",
+        "limit=0",
+    ],
+)
+def test_ls_folder_message_glob_attachment_glob_none_match_filters(
+    fs: IMAPFileSystem,
+    fetch_kwargs,
+):
+    path = f"{TEST_FOLDER_NAME}/*/*"
+    objects = fs.ls(path)
+
+    assert objects
+
+    objects = fs.ls(path, **fetch_kwargs)
+
+    assert not objects
 
 
 @pytest.mark.parametrize(
