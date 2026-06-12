@@ -534,6 +534,32 @@ def test_ls_folder_message_malformed_id(fs: IMAPFileSystem):
         fs.ls(f"{TEST_FOLDER_NAME}/{uuid.uuid4()}")
 
 
+@pytest.mark.parametrize(
+    "fetch_kwargs",
+    [
+        {"since": FUTURE},
+        {"limit": 0},
+    ],
+    ids=[
+        "since=<future>",
+        "limit=0",
+    ],
+)
+def test_ls_folder_message_not_match_filters(
+    fs: IMAPFileSystem,
+    move_to_test_folder,
+    fetch_kwargs,
+):
+    path = f"{TEST_FOLDER_NAME}/{move_to_test_folder}"
+
+    assert fs.ls(path)
+
+    with pytest.raises(FileNotFoundError) as exc_info:
+        fs.ls(path, **fetch_kwargs)
+
+    assert str(exc_info.value) == path
+
+
 def test_ls_folder_message_attachment(
     fs: IMAPFileSystem,
     send_message: EmailMessage,
